@@ -1,39 +1,399 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102746"><title>Agent Nancy Lawler | Private Messages</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102746">
+<title>Agent Nancy Lawler | Private Messages</title>
 <style>
-:root{--navy:#102746;--blue:#1d4ed8;--ink:#172033;--muted:#667085;--line:#e5eaf1;--bg:#f5f7fb;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--navy);color:white;font-weight:650}button.secondary{background:#eaf0f7;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:980px;margin:auto;padding:24px 16px}.top{display:flex;align-items:center;gap:14px;background:white;border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 948px)/2));position:sticky;top:0;z-index:2}.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e7edf5}.brand{font-weight:800;color:var(--navy);font-size:17px}.sub{font-size:12px;color:var(--muted)}.spacer{flex:1}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #13294b0a;margin:18px 0}.hero{text-align:center;padding:38px 22px}.hero .avatar{width:96px;height:96px}.h1{font-size:clamp(25px,5vw,36px);line-height:1.15;color:var(--navy);margin:16px 0 8px}.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{display:block;width:100%;border:1px solid #d6deea;border-radius:10px;padding:12px;margin:6px 0 14px;background:white}.label{font-weight:650;font-size:13px}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.tabs .active{background:var(--blue)}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#eff6ff;color:#173d72;margin:12px 0}.error{background:#fff0f0;color:#9b1c1c}.success{background:#ecfdf3;color:#17663a}.msg{padding:12px 14px;border-radius:14px;background:#f0f4fa;margin:9px 0;max-width:85%;overflow-wrap:anywhere}.msg.mine{background:#e7efff;margin-left:auto}.msg .meta{font-size:11px;color:#65748b;margin-top:5px}.attach{display:inline-block;margin:6px 8px 0 0;font-size:13px}.thread{max-height:48vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff}.compose{display:grid;gap:9px;margin-top:12px}.compose textarea{min-height:76px;resize:vertical}.small{font-size:12px}.footer{text-align:center;color:#8792a3;font-size:12px;padding:20px}.danger{color:#a12b2b}.filelist{font-size:12px;color:var(--muted)}
-</style></head><body>
-<header class="top"><img class="avatar" id="topPhoto" src="profile.jpg" alt="Profile"><div><div class="brand">Agent Nancy Lawler</div><div class="sub">Private messaging</div></div><div class="spacer"></div><button id="headerSignIn" class="secondary">Owner sign in</button><button id="signOut" class="secondary hidden">Sign out</button></header>
+:root{--navy:#102746;--blue:#1d4ed8;--ink:#172033;--muted:#667085;--line:#e5eaf1;--bg:#f5f7fb;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--navy);color:white;font-weight:650}
+button.secondary{background:#eaf0f7;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:980px;margin:auto;padding:24px 16px}.top{display:flex;align-items:center;gap:14px;background:white;border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 948px)/2));position:sticky;top:0;z-index:2}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e7edf5}.brand{font-weight:800;color:var(--navy);font-size:17px}.sub{font-size:12px;color:var(--muted)}.spacer{flex:1}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #13294b0a;margin:18px 0}
+.hero{text-align:center;padding:38px 22px}.hero .avatar{width:96px;height:96px}.h1{font-size:clamp(25px,5vw,36px);line-height:1.15;color:var(--navy);margin:16px 0 8px}
+.muted{color:var(--muted)}.field{display:block;width:100%;border:1px solid #d6deea;border-radius:10px;padding:12px;margin:6px 0 14px;background:white}
+.label{font-weight:650;font-size:13px}.hidden{display:none!important}.notice{padding:11px 13px;border-radius:10px;background:#eff6ff;color:#173d72;margin:12px 0;overflow-wrap:anywhere}
+.error{background:#fff0f0;color:#9b1c1c}.success{background:#ecfdf3;color:#17663a}.msg{padding:12px 14px;border-radius:14px;background:#f0f4fa;margin:9px 0;max-width:88%;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.mine{background:#e7efff;margin-left:auto}.msg .meta{font-size:11px;color:#65748b;margin-top:5px}.thread{max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff}
+.compose{display:grid;gap:9px;margin-top:12px}.compose textarea{min-height:76px;resize:vertical}.small{font-size:12px}.footer{text-align:center;color:#8792a3;font-size:12px;padding:20px}
+.thread-button{display:block;width:100%;text-align:left;margin:8px 0;background:#f0f4fa;color:var(--navy);border:1px solid var(--line)}
+.thread-button.active{border-color:var(--blue);background:#eaf1ff}.top-actions{display:flex;gap:8px;align-items:center}
+@media(max-width:560px){.top{padding:12px}.top-actions{gap:5px}.top-actions button{padding:9px 10px;font-size:13px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="avatar" id="topPhoto" src="profile.jpg" alt="Profile">
+  <div><div class="brand">Agent Nancy Lawler</div><div class="sub">Private messaging</div></div>
+  <div class="spacer"></div>
+  <div class="top-actions">
+    <button id="headerSignIn" class="secondary">Owner sign in</button>
+    <button id="signOut" class="secondary hidden">Sign out</button>
+  </div>
+</header>
+
 <main class="wrap">
-<section id="welcome" class="card hero"><img class="avatar" src="profile.jpg" alt="Profile"><h1 class="h1">Contact Agent Nancy</h1><p class="muted">Send a private message using the form below. No account or password is required.</p><form id="publicContactForm" style="text-align:left;max-width:620px;margin:22px auto 0"><label class="label" for="visitorName">Your name</label><input class="field" id="visitorName" maxlength="80" required autocomplete="name" placeholder="Your name"><label class="label" for="visitorEmail">Your email</label><input class="field" id="visitorEmail" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"><label class="label" for="visitorMessage">Your message</label><textarea class="field" id="visitorMessage" maxlength="5000" required rows="5" placeholder="Write your message..."></textarea><button id="publicSendButton" type="submit">Send message</button><div id="publicNotice" class="notice hidden" role="status"></div></form><p class="small muted">Please do not include passwords, bank details or sensitive identity information.</p></section>
-<section id="auth" class="card hidden"><h2>Owner sign in</h2><form id="authForm"><label class="label" for="email">Email</label><input class="field" id="email" type="email" required autocomplete="email" placeholder="you@example.com"><label class="label" for="password">Password</label><input class="field" id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="At least 8 characters"><button id="authSubmit" type="submit">Create account</button></form><p id="forgotWrap" class="small"><button type="button" class="secondary" id="forgotPassword">Forgot password?</button></p><form id="recoveryForm" class="hidden"><label class="label" for="newPassword">New password</label><input class="field" id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required><button type="submit">Save new password</button></form><div id="authNotice" class="notice hidden" role="status"></div><p class="small muted">Use an email address you control. Never send passwords, bank details or identity documents through messages.</p></section>
-<section id="app" class="hidden"><div class="card"><div class="row"><div><h2 id="panelTitle" style="margin:0;color:var(--navy)">Your conversation</h2><div id="panelSub" class="muted small">Messages are visible only to you and the site owner.</div></div><div class="spacer"></div><button class="secondary" id="refresh">Refresh</button></div><div id="ownerThreads" class="hidden"></div><div id="ownerContactMessages" class="hidden"></div><div id="thread" class="thread" aria-live="polite"></div><form id="sendForm" class="compose"><label class="label" for="message">Write a message</label><textarea class="field" id="message" maxlength="5000" placeholder="Type your message..."></textarea><label class="label" for="files">Attach photos or documents (max 10 MB each)</label><input class="field" id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain"><div id="fileNames" class="filelist"></div><div class="row"><button id="sendButton" type="submit">Send message</button><span class="small muted">Photos and documents are stored privately.</span></div></form><div id="appNotice" class="notice hidden" role="status"></div></div></section>
-<div class="footer">Private messaging · Secure access</div></main>
+  <section id="welcome" class="card hero">
+    <img class="avatar" src="profile.jpg" alt="Profile">
+    <h1 class="h1">Contact Agent Nancy</h1>
+    <p class="muted">Send a private message using the form below. No account or password is required.</p>
+    <form id="publicContactForm" style="text-align:left;max-width:620px;margin:22px auto 0">
+      <label class="label" for="visitorName">Your name</label>
+      <input class="field" id="visitorName" maxlength="80" required autocomplete="name" placeholder="Your name">
+      <label class="label" for="visitorEmail">Your email</label>
+      <input class="field" id="visitorEmail" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com">
+      <label class="label" for="visitorMessage">Your message</label>
+      <textarea class="field" id="visitorMessage" maxlength="5000" required rows="5" placeholder="Write your message..."></textarea>
+      <button id="publicSendButton" type="submit">Send message</button>
+      <div id="publicNotice" class="notice hidden" role="status"></div>
+    </form>
+    <p class="small muted">After sending, save your private conversation link so you can return and read replies. Do not share that link with anyone.</p>
+  </section>
+
+  <section id="auth" class="card hidden">
+    <h2>Owner sign in</h2>
+    <form id="authForm">
+      <label class="label" for="email">Email</label>
+      <input class="field" id="email" type="email" required autocomplete="username" placeholder="Owner email">
+      <label class="label" for="password">Password</label>
+      <input class="field" id="password" type="password" minlength="8" required autocomplete="current-password" placeholder="Password">
+      <button id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <p class="small"><button type="button" class="secondary" id="forgotPassword">Forgot password?</button></p>
+    <form id="recoveryForm" class="hidden">
+      <label class="label" for="newPassword">New password</label>
+      <input class="field" id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+      <button type="submit">Save new password</button>
+    </form>
+    <div id="authNotice" class="notice hidden" role="status"></div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div><h2 id="panelTitle" style="margin:0;color:var(--navy)">Private conversation</h2><div id="panelSub" class="muted small">Messages are private.</div></div>
+        <div class="spacer"></div><button class="secondary" id="refresh">Refresh</button>
+      </div>
+      <div id="ownerThreads" class="hidden"></div>
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <form id="sendForm" class="compose">
+        <label class="label" for="message">Write a message</label>
+        <textarea class="field" id="message" maxlength="5000" placeholder="Type your message..." required></textarea>
+        <button id="sendButton" type="submit">Send message</button>
+      </form>
+      <div id="appNotice" class="notice hidden" role="status"></div>
+    </div>
+  </section>
+  <div class="footer">Private messaging · Keep your conversation link private</div>
+</main>
+
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SUPABASE_URL='https://eyhacagnzyzdhjhlotfn.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_fB6f_eZmhhehtxwvWnsIvA_pZRdFUf7';
-const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=id=>document.getElementById(id);let mode='signup',user=null,isOwner=false,currentConversation=null,channel=null;
-function show(id){['welcome','auth','app'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-function note(id,msg,kind=''){const el=$(id);el.textContent=msg;el.className='notice '+kind;el.classList.remove('hidden');}
-function clearNote(id){$(id).classList.add('hidden');}
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function authMode(m='login'){mode='login';$('recoveryForm').classList.add('hidden');$('authForm').classList.remove('hidden');$('forgotWrap').classList.remove('hidden');$('authSubmit').textContent='Sign in';clearNote('authNotice');}
-$('goRegister')?.remove();$('goLogin')?.remove();$('headerSignIn').onclick=()=>{authMode('login');show('auth')};
-$('forgotPassword').onclick=async()=>{const email=$('email').value.trim();if(!email){note('authNotice','Enter the email address for your owner account first.','error');$('email').focus();return;}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error){note('authNotice',error.message,'error');return;}note('authNotice','Password reset email sent. Open the link in the email on this same website, then enter your new password here.','success');};
-$('recoveryForm').onsubmit=async e=>{e.preventDefault();const password=$('newPassword').value;const {error}=await supabase.auth.updateUser({password});if(error){note('authNotice',error.message,'error');return;}note('authNotice','Password updated. You can now sign in with your new password.','success');$('recoveryForm').classList.add('hidden');$('authForm').classList.remove('hidden');authMode('login');};
-supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){show('auth');authMode('login');$('authForm').classList.add('hidden');$('forgotWrap').classList.add('hidden');$('recoveryForm').classList.remove('hidden');note('authNotice','Choose a new password for your account.');}else if(session?.user&&event==='SIGNED_IN'){boot();}});
-$('authForm').onsubmit=async e=>{e.preventDefault();clearNote('authNotice');const email=$('email').value.trim(),password=$('password').value;const result=await supabase.auth.signInWithPassword({email,password});if(result.error){note('authNotice',result.error.message,'error');return;}await boot();};
-$('signOut').onclick=async()=>{if(channel)await supabase.removeChannel(channel);await supabase.auth.signOut();user=null;show('welcome');$('headerSignIn').classList.remove('hidden');$('signOut').classList.add('hidden')};$('files').onchange=()=>{$('fileNames').textContent=[...$('files').files].map(f=>f.name).join(' · ')};
-async function boot(){const {data:{user:u},error}=await supabase.auth.getUser();if(error||!u){show('welcome');$('headerSignIn').classList.remove('hidden');$('signOut').classList.add('hidden');return;}user=u;$('headerSignIn').classList.add('hidden');$('signOut').classList.remove('hidden');const p=await supabase.from('profiles').select('display_name,is_owner').eq('id',u.id).single();if(p.error){show('app');note('appNotice','Could not load your profile: '+p.error.message,'error');return;}isOwner=!!p.data.is_owner;$('panelTitle').textContent=isOwner?'Owner inbox':'Your conversation';$('panelSub').textContent=isOwner?'Select a visitor conversation to read and reply.':'Messages are private between you and the site owner.';show('app');if(isOwner){$('sendForm').classList.add('hidden');$('thread').classList.add('hidden');$('ownerThreads').classList.add('hidden');await loadContactMessages();}else{await openVisitorConversation();} }
 
-$('publicContactForm').onsubmit=async e=>{e.preventDefault();const btn=$('publicSendButton');btn.disabled=true;clearNote('publicNotice');try{const name=$('visitorName').value.trim(),email=$('visitorEmail').value.trim(),body=$('visitorMessage').value.trim();if(!name||!email||!body)throw new Error('Please complete all three fields.');const {error}=await supabase.from('contact_messages').insert({sender_name:name,sender_email:email,body});if(error)throw error;$('publicContactForm').reset();note('publicNotice','Your message has been sent. Thank you.','success');}catch(err){note('publicNotice','Message could not be sent: '+err.message,'error');}finally{btn.disabled=false;}};
-async function loadContactMessages(){const box=$('ownerContactMessages');box.classList.remove('hidden');box.innerHTML='<h3>Messages from visitors</h3><p class="muted small">Only the site owner can read and reply to these messages.</p>';const {data,error}=await supabase.from('contact_messages').select('id,sender_name,sender_email,body,created_at,owner_reply,owner_replied_at').order('created_at',{ascending:false});if(error){box.innerHTML+='<div class="notice error">Could not load messages: '+safe(error.message)+'</div>';return;}if(!data?.length){box.innerHTML+='<p class="muted">No messages yet. New visitor messages will appear here.</p>';return;}for(const m of data){const card=document.createElement('div');card.className='card';card.style.margin='12px 0';const when=new Date(m.created_at).toLocaleString();card.innerHTML=`<div class="row"><strong>${safe(m.sender_name)}</strong><span class="small muted">${safe(m.sender_email)}</span></div><div class="small muted">${safe(when)}</div><p style="white-space:pre-wrap;overflow-wrap:anywhere">${safe(m.body)}</p><label class="label" for="reply-${safe(m.id)}">Your reply</label><textarea class="field" id="reply-${safe(m.id)}" maxlength="5000" rows="3" placeholder="Write a reply...">${safe(m.owner_reply||'')}</textarea><button type="button" data-reply="${safe(m.id)}">Save reply</button><span class="small muted" style="margin-left:8px">${m.owner_replied_at?'Saved '+safe(new Date(m.owner_replied_at).toLocaleString()):'Not replied yet'}</span><div class="notice hidden" id="reply-note-${safe(m.id)}"></div>`;box.appendChild(card);card.querySelector('[data-reply]').onclick=async()=>{const reply=card.querySelector('textarea').value.trim();const b=card.querySelector('button');b.disabled=true;const {error}=await supabase.from('contact_messages').update({owner_reply:reply,owner_replied_at:reply?new Date().toISOString():null}).eq('id',m.id);const n=card.querySelector('.notice');n.textContent=error?'Could not save reply: '+error.message:'Reply saved in your inbox.';n.className='notice '+(error?'error':'success');if(!error&&reply){const mail='mailto:'+encodeURIComponent(m.sender_email)+'?subject='+encodeURIComponent('Re: Your message to Agent Nancy')+'&body='+encodeURIComponent(reply);const link=document.createElement('a');link.href=mail;link.textContent=' Open email app to send this reply';link.style.display='inline-block';link.style.marginLeft='6px';n.appendChild(link);}b.disabled=false;};}}
-async function openVisitorConversation(){let q=await supabase.from('conversations').select('id').eq('visitor_id',user.id).maybeSingle();if(q.error){note('appNotice',q.error.message,'error');return;}if(!q.data){q=await supabase.from('conversations').insert({visitor_id:user.id}).select('id').single();}if(q.error){note('appNotice','Could not start conversation: '+q.error.message,'error');return;}currentConversation=q.data.id;$('thread').innerHTML='';await loadMessages();subscribe();}
-async function loadOwnerThreads(){const {data,error}=await supabase.from('conversations').select('id,visitor_id,created_at').order('created_at',{ascending:false});if(error){note('appNotice',error.message,'error');return;}const box=$('ownerThreads');box.classList.remove('hidden');box.innerHTML='<h3>Visitor conversations</h3>';if(!data?.length){box.innerHTML+='<p class="muted">No visitor conversations yet.</p>';return;}for(const c of data){const b=document.createElement('button');b.className='secondary';b.style.cssText='display:block;width:100%;text-align:left;margin:7px 0';b.textContent='Open conversation · '+c.visitor_id.slice(0,8)+'…';b.onclick=async()=>{currentConversation=c.id;$('thread').innerHTML='';$('sendForm').classList.remove('hidden');await loadMessages();subscribe();};box.appendChild(b);} }
-async function loadMessages(){if(!currentConversation)return;const {data,error}=await supabase.from('messages').select('id,sender_id,body,created_at,message_attachments(id,file_name,object_path,file_type)').eq('conversation_id',currentConversation).order('created_at');if(error){note('appNotice','Could not load messages: '+error.message,'error');return;}const thread=$('thread');thread.innerHTML='';for(const m of data||[]){const el=document.createElement('div');el.className='msg '+(m.sender_id===user.id?'mine':'');let files='';for(const f of m.message_attachments||[]){const signed=await supabase.storage.from('message-attachments').createSignedUrl(f.object_path,180);if(signed.data?.signedUrl){files+=`<div><a class="attach" target="_blank" rel="noopener" href="${safe(signed.data.signedUrl)}">📎 ${safe(f.file_name)}</a></div>`;}}el.innerHTML=`<div>${safe(m.body).replace(/\n/g,'<br>')}</div>${files}<div class="meta">${m.sender_id===user.id?'You':(isOwner?'Visitor':'Agent Nancy Lawler')} · ${new Date(m.created_at).toLocaleString()}</div>`;thread.appendChild(el);}thread.scrollTop=thread.scrollHeight;}
-function subscribe(){if(channel)supabase.removeChannel(channel);channel=supabase.channel('messages-'+currentConversation).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'conversation_id=eq.'+currentConversation},()=>loadMessages()).subscribe();}
-$('sendForm').onsubmit=async e=>{e.preventDefault();if(!currentConversation)return;const body=$('message').value.trim(),files=[...$('files').files];if(!body&&!files.length){note('appNotice','Write a message or choose an attachment.','error');return;}for(const f of files){if(f.size>10485760){note('appNotice',f.name+' is larger than 10 MB.','error');return;}}$('sendButton').disabled=true;try{const ins=await supabase.from('messages').insert({conversation_id:currentConversation,sender_id:user.id,body}).select('id').single();if(ins.error)throw ins.error;for(const f of files){const path=currentConversation+'/'+crypto.randomUUID()+'-'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const up=await supabase.storage.from('message-attachments').upload(path,f,{contentType:f.type,upsert:false});if(up.error)throw up.error;const meta=await supabase.from('message_attachments').insert({message_id:ins.data.id,conversation_id:currentConversation,uploaded_by:user.id,file_name:f.name,file_type:f.type||'application/octet-stream',file_size:f.size,object_path:path});if(meta.error)throw meta.error;}$('message').value='';$('files').value='';$('fileNames').textContent='';clearNote('appNotice');await loadMessages();}catch(err){note('appNotice','Message or attachment could not be sent: '+err.message,'error');}finally{$('sendButton').disabled=false;}};
-$('refresh').onclick=()=>isOwner?loadContactMessages():loadMessages();boot();
-</script></body></html>
+const SUPABASE_URL = 'https://eyhacagnzyzdhjhlotfn.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fB6f_eZmhhehtxwvWnsIvA_pZRdFUf7';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+
+let user = null;
+let isOwner = false;
+let currentThreadId = null;
+let currentToken = null;
+let refreshTimer = null;
+
+function show(id) {
+  ['welcome','auth','app'].forEach(name => $(name).classList.toggle('hidden', name !== id));
+}
+function note(id, message, kind='') {
+  const el = $(id);
+  el.textContent = message;
+  el.className = 'notice ' + kind;
+  el.classList.remove('hidden');
+}
+function clearNote(id) { $(id).classList.add('hidden'); }
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function stopRefresh() {
+  if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+}
+function startVisitorRefresh() {
+  stopRefresh();
+  refreshTimer = setInterval(() => {
+    if (!isOwner && currentToken) loadVisitorMessages();
+  }, 12000);
+}
+function setConversationUrl(token) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('conversation', token);
+  history.replaceState({}, '', url.toString());
+}
+function getConversationToken() {
+  return new URL(window.location.href).searchParams.get('conversation');
+}
+function renderMessages(messages, ownerView) {
+  const box = $('thread');
+  box.innerHTML = '';
+  if (!messages || !messages.length) {
+    box.textContent = 'No messages yet.';
+    return;
+  }
+  for (const item of messages) {
+    const role = item.sender_role;
+    const mine = ownerView ? role === 'owner' : role === 'visitor';
+    const el = document.createElement('div');
+    el.className = 'msg' + (mine ? ' mine' : '');
+    const who = role === 'owner' ? 'Agent Nancy' : 'You';
+    const date = item.created_at ? new Date(item.created_at).toLocaleString() : '';
+    el.innerHTML = `<div>${safe(item.body)}</div><div class="meta">${safe(who)} · ${safe(date)}</div>`;
+    box.appendChild(el);
+  }
+  box.scrollTop = box.scrollHeight;
+}
+async function loadVisitorMessages() {
+  if (!currentToken) return;
+  const { data, error } = await supabase.rpc('get_public_contact_thread', { p_token: currentToken });
+  if (error) {
+    note('appNotice', 'Could not open this private conversation. Check that you used the complete conversation link. ' + error.message, 'error');
+    return;
+  }
+  renderMessages(data || [], false);
+  clearNote('appNotice');
+}
+async function createVisitorThread(name, email, body) {
+  const { data, error } = await supabase.rpc('create_public_contact_thread', {
+    p_name: name, p_email: email, p_body: body
+  });
+  if (error) throw error;
+  if (!data || typeof data !== 'string') {
+    throw new Error('The server did not return a conversation link. Please contact the site owner.');
+  }
+  return data;
+}
+$('publicContactForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('publicSendButton');
+  button.disabled = true;
+  clearNote('publicNotice');
+  try {
+    const name = $('visitorName').value.trim();
+    const email = $('visitorEmail').value.trim();
+    const body = $('visitorMessage').value.trim();
+    if (!name || !email || !body) throw new Error('Please complete all three fields.');
+    const token = await createVisitorThread(name, email, body);
+    setConversationUrl(token);
+    currentToken = token;
+    $('publicContactForm').reset();
+    show('app');
+    $('panelTitle').textContent = 'Your private conversation';
+    $('panelSub').textContent = 'Save this page link. Anyone with the link may be able to view this conversation.';
+    $('ownerThreads').classList.add('hidden');
+    $('sendForm').classList.remove('hidden');
+    await loadVisitorMessages();
+    startVisitorRefresh();
+    note('appNotice', 'Your message has been sent. Save or bookmark this page to return to the conversation and read replies.', 'success');
+  } catch (error) {
+    note('publicNotice', 'Message could not be sent: ' + error.message, 'error');
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function authMode() {
+  $('recoveryForm').classList.add('hidden');
+  $('authForm').classList.remove('hidden');
+  clearNote('authNotice');
+}
+$('headerSignIn').onclick = () => { authMode(); show('auth'); };
+$('forgotPassword').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) {
+    note('authNotice', 'Enter the email address for your owner account first.', 'error');
+    $('email').focus();
+    return;
+  }
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + window.location.pathname
+  });
+  if (error) note('authNotice', error.message, 'error');
+  else note('authNotice', 'Password reset email sent. Open the link in this website, then enter your new password.', 'success');
+};
+$('recoveryForm').onsubmit = async event => {
+  event.preventDefault();
+  const { error } = await supabase.auth.updateUser({ password: $('newPassword').value });
+  if (error) { note('authNotice', error.message, 'error'); return; }
+  note('authNotice', 'Password updated. You can now sign in with your new password.', 'success');
+  $('recoveryForm').classList.add('hidden');
+  $('authForm').classList.remove('hidden');
+};
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    show('auth');
+    $('authForm').classList.add('hidden');
+    $('recoveryForm').classList.remove('hidden');
+    note('authNotice', 'Choose a new password for your account.');
+  } else if (session?.user && event === 'SIGNED_IN') {
+    boot();
+  }
+});
+$('authForm').onsubmit = async event => {
+  event.preventDefault();
+  clearNote('authNotice');
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $('email').value.trim(),
+    password: $('password').value
+  });
+  if (error) note('authNotice', error.message, 'error');
+  else await boot();
+};
+$('signOut').onclick = async () => {
+  stopRefresh();
+  await supabase.auth.signOut();
+  user = null; isOwner = false;
+  $('signOut').classList.add('hidden');
+  $('headerSignIn').classList.remove('hidden');
+  show('welcome');
+};
+
+async function boot() {
+  stopRefresh();
+  const { data: { user: signedInUser }, error } = await supabase.auth.getUser();
+  if (error || !signedInUser) {
+    show(getConversationToken() ? 'app' : 'welcome');
+    if (getConversationToken()) {
+      currentToken = getConversationToken();
+      $('panelTitle').textContent = 'Your private conversation';
+      $('panelSub').textContent = 'Keep this link private so you can return to your messages.';
+      $('ownerThreads').classList.add('hidden');
+      $('sendForm').classList.remove('hidden');
+      await loadVisitorMessages();
+      startVisitorRefresh();
+    }
+    return;
+  }
+  user = signedInUser;
+  $('headerSignIn').classList.add('hidden');
+  $('signOut').classList.remove('hidden');
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles').select('display_name,is_owner').eq('id', user.id).single();
+  if (profileError) {
+    show('app');
+    note('appNotice', 'Could not verify the owner profile: ' + profileError.message, 'error');
+    return;
+  }
+  isOwner = !!profile.is_owner;
+  if (!isOwner) {
+    await supabase.auth.signOut();
+    user = null;
+    show('welcome');
+    note('publicNotice', 'This sign-in is not authorized for the owner inbox.', 'error');
+    return;
+  }
+  show('app');
+  $('panelTitle').textContent = 'Owner inbox';
+  $('panelSub').textContent = 'Choose a visitor conversation, read the messages, and reply here.';
+  $('sendForm').classList.add('hidden');
+  $('thread').classList.add('hidden');
+  $('ownerThreads').classList.remove('hidden');
+  await loadOwnerThreads();
+}
+async function loadOwnerThreads() {
+  const box = $('ownerThreads');
+  const { data, error } = await supabase.rpc('owner_list_contact_threads');
+  box.innerHTML = '<h3>Visitor conversations</h3>';
+  if (error) {
+    box.innerHTML += `<div class="notice error">${safe(error.message)}</div>`;
+    return;
+  }
+  if (!data || !data.length) {
+    box.innerHTML += '<p class="muted">No visitor messages yet.</p>';
+    return;
+  }
+  for (const thread of data) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'thread-button' + (thread.thread_id === currentThreadId ? ' active' : '');
+    const date = thread.last_message_at ? new Date(thread.last_message_at).toLocaleString() : '';
+    button.innerHTML = `<strong>${safe(thread.visitor_name)}</strong> <span class="small muted">(${safe(thread.visitor_email)})</span><br><span class="small">${safe(thread.last_message || '')}</span><br><span class="small muted">${safe(date)}</span>`;
+    button.onclick = async () => {
+      currentThreadId = thread.thread_id;
+      [...box.querySelectorAll('button')].forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      $('thread').classList.remove('hidden');
+      $('sendForm').classList.remove('hidden');
+      $('panelTitle').textContent = 'Conversation with ' + thread.visitor_name;
+      $('panelSub').textContent = thread.visitor_email;
+      await loadOwnerMessages();
+    };
+    box.appendChild(button);
+  }
+}
+async function loadOwnerMessages() {
+  if (!currentThreadId) return;
+  const { data, error } = await supabase.rpc('owner_get_contact_messages', {
+    p_thread_id: currentThreadId
+  });
+  if (error) { note('appNotice', 'Could not load messages: ' + error.message, 'error'); return; }
+  renderMessages(data || [], true);
+  clearNote('appNotice');
+}
+$('sendForm').onsubmit = async event => {
+  event.preventDefault();
+  const body = $('message').value.trim();
+  if (!body) { note('appNotice', 'Write a message first.', 'error'); return; }
+  const button = $('sendButton');
+  button.disabled = true;
+  try {
+    let result;
+    if (isOwner) {
+      if (!currentThreadId) throw new Error('Choose a visitor conversation first.');
+      result = await supabase.rpc('owner_send_contact_message', {
+        p_thread_id: currentThreadId, p_body: body
+      });
+    } else {
+      if (!currentToken) throw new Error('This private conversation link is missing its token.');
+      result = await supabase.rpc('send_public_contact_message', {
+        p_token: currentToken, p_body: body
+      });
+    }
+    if (result.error) throw result.error;
+    $('message').value = '';
+    clearNote('appNotice');
+    if (isOwner) {
+      await loadOwnerMessages();
+      await loadOwnerThreads();
+      $('thread').classList.remove('hidden');
+    } else {
+      await loadVisitorMessages();
+      note('appNotice', 'Your message has been sent.', 'success');
+    }
+  } catch (error) {
+    note('appNotice', 'Message could not be sent: ' + error.message, 'error');
+  } finally {
+    button.disabled = false;
+  }
+};
+$('refresh').onclick = async () => {
+  if (isOwner) {
+    await loadOwnerThreads();
+    if (currentThreadId) await loadOwnerMessages();
+  } else {
+    await loadVisitorMessages();
+  }
+};
+
+const tokenOnPage = getConversationToken();
+if (tokenOnPage) {
+  currentToken = tokenOnPage;
+  $('panelTitle').textContent = 'Your private conversation';
+  $('panelSub').textContent = 'Keep this link private so you can return to your messages.';
+}
+boot();
+</script>
+</body>
+</html>
